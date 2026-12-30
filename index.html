@@ -1427,6 +1427,173 @@
         opacity: 1;
         transform: translateY(0);
       }
+
+      /* ── CONTACT POPUP ── */
+      button.nav-cta,
+      button.nav-mobile-cta,
+      button.btn-hero,
+      button.btn-cta {
+        border: 0;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      button.nav-mobile-cta {
+        width: 100%;
+      }
+      .contact-dialog {
+        border: 0;
+        padding: 0;
+        margin: auto;
+        width: min(640px, calc(100% - 2rem));
+        max-height: calc(100% - 2rem);
+        background: var(--white);
+        color: var(--navy);
+        border-radius: var(--radius);
+        border-bottom: 3px solid var(--navy-dark);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+      .contact-dialog::backdrop {
+        background: rgba(26, 32, 48, 0.6);
+      }
+      .contact-dialog [hidden] {
+        display: none !important;
+      }
+      .contact-head {
+        position: relative;
+        background: var(--navy);
+        color: var(--white);
+        text-align: center;
+        padding: 2.4rem 2rem 3.2rem;
+        border-radius: 0 0 50% 50% / 0 0 2.5rem 2.5rem;
+      }
+      .contact-head h2 {
+        font-family: "Libre Baskerville", serif;
+        font-size: clamp(1.7rem, 4vw, 2.4rem);
+        margin-bottom: 0.6rem;
+      }
+      .contact-head p {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .contact-close {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.7rem;
+        background: none;
+        border: 0;
+        color: var(--orange);
+        font-size: 2rem;
+        line-height: 1;
+        padding: 0.2rem 0.5rem;
+        cursor: pointer;
+      }
+      .contact-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1.1rem 1.2rem;
+        padding: 1.8rem 2.2rem 2rem;
+      }
+      .contact-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        min-width: 0;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .contact-field.full,
+      .contact-status,
+      .contact-submit {
+        grid-column: 1 / -1;
+      }
+      .contact-field input,
+      .contact-field textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--navy);
+        background: var(--white);
+        padding: 0.75rem 0.9rem;
+        border: 1px solid var(--grey-light);
+        border-radius: 6px;
+      }
+      .contact-field textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+      .contact-field input:focus-visible,
+      .contact-field textarea:focus-visible,
+      .contact-dialog button:focus-visible {
+        outline: 2px solid var(--teal);
+        outline-offset: 1px;
+      }
+      .contact-submit {
+        background: var(--orange);
+        color: var(--white);
+        border: 0;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 0.95rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .contact-submit:hover {
+        background: var(--orange-dark);
+      }
+      .contact-submit:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
+      .contact-status {
+        font-size: 0.88rem;
+        color: #b3261e;
+      }
+      .contact-status:empty {
+        display: none;
+      }
+      .contact-status a,
+      .contact-foot a {
+        color: var(--orange-text);
+        text-decoration: underline;
+      }
+      .contact-hp {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .contact-thanks {
+        display: grid;
+        gap: 1rem;
+        text-align: center;
+        padding: 2.5rem 2.2rem;
+      }
+      .contact-thanks h3 {
+        font-family: "Libre Baskerville", serif;
+        font-size: 1.5rem;
+      }
+      .contact-foot {
+        background: var(--off-white);
+        padding: 1.1rem 2rem;
+        text-align: center;
+        font-size: 0.88rem;
+      }
+      @media (max-width: 768px) {
+        .contact-head {
+          padding: 2rem 1.2rem 2.6rem;
+        }
+        .contact-form {
+          grid-template-columns: minmax(0, 1fr);
+          padding: 1.4rem 1.2rem 1.6rem;
+        }
+        .contact-foot {
+          padding: 1rem 1.2rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1458,12 +1625,7 @@
           <a href="#why-ces" class="nav-link">Why CES</a>
           <a href="#about" class="nav-link">About</a>
         </div>
-        <a
-          href="https://ces.pipedrive.com/scheduler/xKv6vEFl/ces-introduction-meeting?utm_source=website&utm_medium=landing_page&utm_campaign=book_a_call&utm_content=nav"
-          target="_blank"
-          class="nav-cta"
-          >Book a free call</a
-        >
+        <button type="button" class="nav-cta" data-contact="nav">Contact us</button>
         <button
           class="nav-hamburger"
           id="nav-hamburger"
@@ -1504,12 +1666,7 @@
         <a href="#how-it-works" class="nav-mobile-link">Process</a>
         <a href="#why-ces" class="nav-mobile-link">Why CES</a>
         <a href="#about" class="nav-mobile-link">About</a>
-        <a
-          href="https://ces.pipedrive.com/scheduler/xKv6vEFl/ces-introduction-meeting?utm_source=website&utm_medium=landing_page&utm_campaign=book_a_call&utm_content=nav_mobile"
-          target="_blank"
-          class="nav-mobile-cta"
-          >Book a free call</a
-        >
+        <button type="button" class="nav-mobile-cta" data-contact="nav_mobile">Contact us</button>
       </div>
     </nav>
 
@@ -1525,12 +1682,7 @@
               business, not just the people who figured it out.
             </p>
             <div class="hero-actions">
-              <a
-                href="https://ces.pipedrive.com/scheduler/xKv6vEFl/ces-introduction-meeting?utm_source=website&utm_medium=landing_page&utm_campaign=book_a_call&utm_content=hero"
-                target="_blank"
-                class="btn-hero"
-                >Book a free 30-minute discovery call</a
-              >
+              <button type="button" class="btn-hero" data-contact="hero">Contact us</button>
               <span
                 class="hero-honest"
                 style="font-size: 0.98rem; color: #ffffff; font-style: italic"
@@ -2161,15 +2313,10 @@
             Ready to see what AI can actually do for your business?
           </h2>
           <p class="cta-honest">
-            Book a free 30-minute discovery call. If it's not the right fit,
-            we'll tell you that too.
+            Send us a message. We reply within 1 business day. If it's not the
+            right fit, we'll tell you that too.
           </p>
-          <a
-            href="https://ces.pipedrive.com/scheduler/xKv6vEFl/ces-introduction-meeting?utm_source=website&utm_medium=landing_page&utm_campaign=book_a_call&utm_content=cta_section"
-            target="_blank"
-            class="btn-cta"
-            >Book a free call</a
-          >
+          <button type="button" class="btn-cta" data-contact="bottom_cta">Contact us</button>
           <span class="cta-email"
             >Or email us at
             <a href="mailto:newbusiness@codeenginestudio.com"
@@ -2257,6 +2404,115 @@
 
             io.observe(el);
           });
+        });
+      })();
+    </script>
+
+    <!-- CONTACT POPUP -->
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+      <div class="contact-head">
+        <button type="button" class="contact-close" data-close aria-label="Close">&times;</button>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>We'd love to hear from you! Send us a message using the form below.</p>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <label class="contact-field"
+          >Full name
+          <input name="name" type="text" autofocus required maxlength="200" autocomplete="name" placeholder="Your full name"
+        /></label>
+        <label class="contact-field"
+          >Email
+          <input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@company.com"
+        /></label>
+        <label class="contact-field full"
+          >Subject
+          <input name="subject" type="text" required maxlength="200" placeholder="What is this about?"
+        /></label>
+        <label class="contact-field full"
+          >Message
+          <textarea name="message" required maxlength="5000" rows="5" placeholder="Tell us how we can help"></textarea>
+        </label>
+        <!-- Hidden from people; bots that fill it are dropped by the script -->
+        <div class="contact-hp" aria-hidden="true">
+          <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <p class="contact-status" id="contact-status" aria-live="polite"></p>
+        <button type="submit" class="contact-submit">Send message</button>
+      </form>
+      <div class="contact-thanks" id="contact-thanks" hidden>
+        <h3>Thank you!</h3>
+        <p>Your message is on its way. We reply within 1 business day.</p>
+        <button type="button" class="contact-submit" data-close>Close</button>
+      </div>
+      <div class="contact-foot">
+        Alternatively, you can email us at
+        <a href="mailto:newbusiness@codeenginestudio.com">newbusiness@codeenginestudio.com</a>
+        or call <a href="tel:+15169004080">+1-516-900-4080</a>.
+      </div>
+    </dialog>
+
+    <script>
+      (function () {
+        // Web app URL from Apps Script: Deploy > Manage deployments (ends in /exec)
+        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYr4pMwAIFl7XRxvF9wia0lNCwUzzIxA-t8pwuy-PqdVz8kbnpvDtcdMXTp1VFNAc2EQ/exec";
+        var dialog = document.getElementById("contact-dialog");
+        var form = document.getElementById("contact-form");
+        var thanks = document.getElementById("contact-thanks");
+        var status = document.getElementById("contact-status");
+        var submit = form.querySelector('button[type="submit"]');
+        var source = "";
+
+        document.querySelectorAll("[data-contact]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            source = btn.dataset.contact;
+            // Close the mobile menu if the button sits inside it
+            var nav = document.getElementById("main-nav");
+            if (nav && nav.classList.contains("nav-open")) {
+              nav.classList.remove("nav-open");
+              document.getElementById("nav-hamburger").setAttribute("aria-expanded", "false");
+              document.getElementById("nav-mobile-menu").setAttribute("aria-hidden", "true");
+            }
+            // After a successful send, reopening shows a fresh form
+            if (!thanks.hidden) {
+              form.reset();
+              form.hidden = false;
+              thanks.hidden = true;
+            }
+            status.textContent = "";
+            dialog.showModal(); // button clicks are tracked by GTM as cta_click
+          });
+        });
+
+        // Close on the × or Close button, or a click on the dark backdrop
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog || e.target.closest("[data-close]")) dialog.close();
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          submit.disabled = true;
+          submit.textContent = "Sending…";
+          status.textContent = "";
+          fetch(SCRIPT_URL, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+            .then(function (r) {
+              return r.json();
+            })
+            .then(function (res) {
+              if (!res.ok) throw new Error(res.error);
+              form.hidden = true;
+              thanks.hidden = false;
+              thanks.querySelector("button").focus();
+              // GTM: Custom Event trigger "generate_lead" + GA4 Event tag reading cta_location
+              window.dataLayer.push({ event: "generate_lead", cta_location: source });
+            })
+            .catch(function () {
+              status.innerHTML =
+                'Sorry, your message could not be sent. Please email us at <a href="mailto:newbusiness@codeenginestudio.com">newbusiness@codeenginestudio.com</a>.';
+            })
+            .finally(function () {
+              submit.disabled = false;
+              submit.textContent = "Send message";
+            });
         });
       })();
     </script>
